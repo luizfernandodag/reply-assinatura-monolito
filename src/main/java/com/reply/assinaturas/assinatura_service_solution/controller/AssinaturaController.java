@@ -1,12 +1,14 @@
-package com.reply.assinaturas.monolito.controller;
+package com.reply.assinaturas.assinatura_service_solution.controller;
 
 
 
-import com.reply.assinaturas.monolito.dto.CriarAssinaturaDTO;
-import com.reply.assinaturas.monolito.model.Assinatura;
+import com.reply.assinaturas.assinatura_service_solution.dto.CriarAssinaturaDTO;
+import com.reply.assinaturas.assinatura_service_solution.model.Assinatura;
 
 
-import  com.reply.assinaturas.monolito.service.AssinaturaService;
+import com.reply.assinaturas.assinatura_service_solution.service.AssinaturaService;
+import org.springframework.http.HttpStatus;
+
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -29,8 +31,11 @@ public class AssinaturaController {
 
     @GetMapping("/{id}/status")
     public ResponseEntity<String> consultarStatus(@PathVariable Long id) {
-        return service.consultarStatus(id)
-            .map(a -> ResponseEntity.ok(a.getStatus()))
-            .orElse(ResponseEntity.notFound().build());
+         String status = service.consultarStatus(id);
+    if (status != null) {
+        return new ResponseEntity<>(status, HttpStatus.OK);
+    } else {
+        return new ResponseEntity<>("Assinatura não encontrada", HttpStatus.NOT_FOUND);
+    }
     }
 }

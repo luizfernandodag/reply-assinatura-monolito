@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: assinaturas-deployment }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: assinaturas } }
+  template:
+    metadata: { labels: { app: assinaturas } }
+    spec:
+      containers:
+        - name: assinaturas
+          image: myregistry/assinaturas:latest
+          ports: [{ containerPort: 8080 }]
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: 8080 }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
+            initialDelaySeconds: 30
+            periodSeconds: 30
+---
+apiVersion: v1
+kind: Service
+metadata: { name: assinaturas-svc }
+spec:
+  selector: { app: assinaturas }
+  ports:
+    - port: 80
+      targetPort: 8080
+  type: ClusterIP

@@ -1,5 +1,5 @@
-package com.reply.assinaturas.monolito.repository;
-import  com.reply.assinaturas.monolito.model.Assinatura;
+package com.reply.assinaturas.assinatura_service_solution.repository;
+import  com.reply.assinaturas.assinatura_service_solution.model.Assinatura;
 
 
 

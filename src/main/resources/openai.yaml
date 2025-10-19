@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: Assinaturas API
+  version: 1.0.0
+paths:
+  /assinaturas:
+    post:
+      summary: Criar assinatura
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CriarAssinatura'
+      responses:
+        '200':
+          description: Assinatura criada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Assinatura'
+  /assinaturas/{id}/status:
+    get:
+      summary: Consultar status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: status
+          content:
+            text/plain:
+              schema:
+                type: string
+components:
+  schemas:
+    CriarAssinatura:
+      type: object
+      properties:
+        clienteId:
+          type: integer
+        plano:
+          type: string
+      required:
+        - clienteId
+        - plano
+    Assinatura:
+      type: object
+      properties:
+        id:
+          type: integer
+        clienteId:
+          type: integer
+        plano:
+          type: string
+        status:
+          type: string
+        dataCriacao:
+          type: string
+          format: date-time
