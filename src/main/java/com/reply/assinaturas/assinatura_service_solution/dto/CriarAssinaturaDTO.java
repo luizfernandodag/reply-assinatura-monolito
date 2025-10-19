@@ -1,4 +1,4 @@
-package com.reply.assinaturas.monolito.dto;
+package com.reply.assinaturas.assinatura_service_solution.dto;
 
 
 

@@ -1,4 +1,8 @@
-package com.reply.assinaturas.monolito.model;
+package com.reply.assinaturas.assinatura_service_solution.model;
+
+
+
+import jakarta.persistence.Column;
 import java.time.LocalDateTime;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -14,10 +18,11 @@ public class Assinatura {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    @Column(name = "cliente_id", nullable = false)
     private Long clienteId;
     private String plano;
     private String status; // ATIVA, CANCELADA, PENDENTE
+    @Column(name = "data_criacao", nullable = false)
     private LocalDateTime dataCriacao;
 
     public Assinatura() {}
